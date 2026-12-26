@@ -1,0 +1,20 @@
+{
+  "name": "UPI Payments Lakehouse",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "vscode",
+  "forwardPorts": [5432],
+  "portsAttributes": {
+    "5432": { "label": "PostgreSQL", "onAutoForward": "silent" }
+  },
+  "postCreateCommand": "pip install --user -r requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-ossdata.vscode-pgsql"],
+      "settings": {
+        "python.testing.pytestEnabled": true
+      }
+    }
+  }
+}
