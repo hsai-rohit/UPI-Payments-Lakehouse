@@ -22,3 +22,22 @@ Each codespace has its own database. Code is shared through Git, but rows in the
 This repository is public. The password in `.devcontainer/docker-compose.yml` only opens the practice database inside a codespace. Never commit cloud credentials such as Azure or Databricks keys. Save them as [Codespaces secrets](https://github.com/settings/codespaces) in your own GitHub account, or in a `.env` file, which Git ignores here.
 
 Stop your codespace when you finish for the day, because running time counts against your free monthly hours.
+
+## Generate the source data
+
+```
+python data_generator/generate_data.py
+```
+
+This creates four tables in your PostgreSQL database and fills them with 90 days of made-up data. Each run drops the tables and builds them again, and the same seed always gives the same data.
+
+| Table | What one row is |
+| --- | --- |
+| `customers` | A person who pays |
+| `merchants` | A shop that gets paid |
+| `payments` | One payment attempt, with its status and failure reason |
+| `complaints` | A message from a customer about a payment |
+
+Some records are wrong on purpose: duplicates, negative amounts, missing customers, unknown merchants, future dates, untidy status values and empty complaint texts. The script prints how many of each it added, so the cleaning step can be checked against those numbers.
+
+The table definitions are in `sql/create_tables.sql`. Use `--payments 200000` for more payments, or `--seed 7` for different data.
